@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>权限开通工作台 · Least Privilege Provisioning</title>
+    <link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="logo">IAM</div>
+        <div class="brand-text">
+            <h1>权限开通工作台</h1>
+            <p>Least Privilege Provisioning · 模板校验 → 两级审批 → 幂等开通 → 到期回收</p>
+        </div>
+    </div>
+    <div class="top-actions">
+        <span class="pill" id="cpBadge">检查点 --</span>
+        <span class="pill pill-ok" id="ledgerBadge">幂等账本 --</span>
+        <button class="btn primary" id="btnDemo">申请一次越权权限</button>
+        <button class="btn ghost" id="btnSweep">到期扫描</button>
+        <button class="btn ghost" id="btnReset">重置</button>
+    </div>
+</header>
+
+<main>
+    <section class="kpis" id="kpis"></section>
+
+    <section class="panel matrix-panel">
+        <div class="panel-head">
+            <h2>权限模板矩阵（最小权限基线）</h2>
+            <span class="hint">申请超出模板动作需额外审批</span>
+        </div>
+        <div class="matrix" id="matrix"></div>
+    </section>
+
+    <div class="layout">
+        <aside class="panel list-panel">
+            <div class="panel-head">
+                <h2>权限申请</h2>
+                <button class="btn small" id="btnNew">+ 新建</button>
+            </div>
+            <div class="inquiry-list" id="requestList">
+                <div class="empty">还没有申请单，点右上角「申请一次越权权限」开始</div>
+            </div>
+        </aside>
+
+        <section class="panel detail-panel" id="detail">
+            <div class="empty big">
+                <div class="empty-icon">◷</div>
+                <p>选择左侧申请单查看权限清单与审批链路</p>
+            </div>
+        </section>
+    </div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>
